@@ -5,7 +5,7 @@ Update terlebih dahulu system operasi CentOS 7 Anda
 yum update -y
 ```
 
-Jalankan perintah berikut untuk memulai memasang paket BIND di CentOS 7
+Jalankan perintah berikut untuk memulai memasang atau instalasi paket BIND di CentOS 7
 ```
 yum install bind bind-utils caching-nameserver
 ```
@@ -24,7 +24,7 @@ Jika sudah silakan melakukan konfigurasi DNS pada direktori `/etc/named.conf`, b
 // configuration located in /usr/share/doc/bind-{version}/Bv9ARM.html
 
 options {
-	listen-on port 53 { 127.0.0.1; 103.23.20.82; };
+	listen-on port 53 { 127.0.0.1; 10.11.12.10; };
 	#listen-on-v6 port 53 { ::1; };
 	directory 	"/var/named";
 	dump-file 	"/var/named/data/cache_dump.db";
@@ -33,8 +33,8 @@ options {
 	recursing-file  "/var/named/data/named.recursing";
 	secroots-file   "/var/named/data/named.secroots";
 
-	allow-query     { 127.0.0.1; 103.23.20.82; any; };
-	allow-query-cache { 127.0.0.1; 103.23.20.82; any; };
+	allow-query     { 127.0.0.1; 10.11.12.10; any; };
+	allow-query-cache { 127.0.0.1; 10.11.12.10; any; };
 	};
 
 
@@ -45,14 +45,14 @@ logging {
         };
 };
 
-zone "infone.info"  {
+zone "namadomain.com"  {
 	type master;
-	file "/etc/named/infone-forward.zone";
+	file "/etc/named/namadomain-forward.zone";
 	};
 
-zone "20.23.103.in-addr.arpa" IN {
+zone "12.11.10.in-addr.arpa" IN {
 	type master;
-	file "/etc/named/infone-reverse.zone";
+	file "/etc/named/namadomain-reverse.zone";
 	};
 ```
 
@@ -61,7 +61,7 @@ Membuat File Forward dan Reverse di direktori '/etc/named/`.
 Berikut contoh isi dari file Forward : 
 ```
 $TTL    86400
-@	IN	SOA	 infone.info. root.infone.info.(
+@	IN	SOA	 namadomain.com. root.namadomain.com.(
                 2008111914	;Serial
                 3600            ;Refresh
                 1800            ;Retry
@@ -69,21 +69,21 @@ $TTL    86400
                 86400           ;Minimum TTL
 )
 
-@		IN	NS	ns1.infone.info.
-@		IN	NS	ns2.infone.info.
-@		IN	A	103.23.20.82
-ns1		IN	A	103.23.20.82
-ns2		IN	A	103.23.20.82
-@		IN	MX  10  mail.infone.info.                
-mail		IN	A       103.23.20.124
-@		IN	TXT	"v=spf1 +a +mx:infone.info ip4:103.23.20.82/32 ~all"
-www		IN	CNAME	infone.info.
-user1		IN	A	103.23.20.82
+@		IN	NS	ns1.namadomain.com.
+@		IN	NS	ns2.namadomain.com.
+@		IN	A	10.11.12.10
+ns1		IN	A	10.11.12.10
+ns2		IN	A	10.11.12.10
+@		IN	MX  10  mail.namadomain.com.                
+mail		IN	A       10.11.12.10
+@		IN	TXT	"v=spf1 +a +mx:namadomain.com ip4:10.11.12.10/32 ~all"
+www		IN	CNAME	namadomain.com.
+user1		IN	A	10.11.12.10
 ```
 Berikut contoh isi dari file Reverse :
 ```
 $TTL    86400
-@               IN SOA 		infone.info.  root.infone.info. (
+@               IN SOA 		namadomain.com.  root.namadomain.com. (
                 2008111914	;Serial
                 3600            ;Refresh
                 1800            ;Retry
@@ -91,7 +91,9 @@ $TTL    86400
                 86400           ;Minimum TTL
 )
 
-		IN		NS 	ns1.infone.info.
-		IN 	 	NS 	ns2.infone.info.
-82		IN 		PTR	infone.info.
+		IN		NS 	ns1.namadomain.com.
+		IN 	 	NS 	ns2.namadomain.com.
+82		IN 		PTR	namadomain.com.
 ```
+
+Good luck Cakk :) 
