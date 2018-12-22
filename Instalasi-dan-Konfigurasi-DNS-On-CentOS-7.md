@@ -1,4 +1,4 @@
-Berikut ini merupakan tahapan - tahapan instalasi dan konfigurasi DNS Server Authoritative Di CentOS 7
+Berikut ini merupakan tahapan - tahapan instalasi dan konfigurasi DNS Server Di CentOS 7
 
 Update terlebih dahulu system operasi CentOS 7 Anda 
 ```
