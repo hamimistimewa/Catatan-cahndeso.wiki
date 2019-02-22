@@ -30,4 +30,4 @@ Berikut ini merupakan tipe record - record DNS Server
 
 – `CNAME (Canonical Name)` fungsinya untuk alias, jadi suatu host dapat mempunyai nama lebih dari satu.
 
-– `PTR (POINTER)` menyatakan pemetaan alamat IP ke domain acenk90.web.id yang merupakan reversed-address. Reverse Address ini sangat diperlukan jika kita membuat mail server karena dengan adanya reverse IP Address ke alamat domain kita. Maka proses sent/receive protocol SMPT pada mesin mail server kita dapat berjalan normal. Tanpa adanya reverse Address, IP kita dianggap sebagai spammer oleh mesin smtp mail server lain karena tidak dikenal.
+– `PTR (POINTER)` menyatakan pemetaan alamat IP ke domain domainanda.com yang merupakan reversed-address. Reverse Address ini sangat diperlukan jika kita membuat mail server karena dengan adanya reverse IP Address ke alamat domain kita. Maka proses sent/receive protocol SMPT pada mesin mail server kita dapat berjalan normal. Tanpa adanya reverse Address, IP kita dianggap sebagai spammer oleh mesin smtp mail server lain karena tidak dikenal.
